@@ -148,6 +148,27 @@
     "What can I help you accomplish today?"
   );
 
+  // Curated product information, available even when the AI service is offline.
+  const productQuick = document.createElement("div");
+  productQuick.className = "kc-product-quick";
+  const productButton = document.createElement("button");
+  productButton.type = "button";
+  productButton.textContent = "What is DEPNORA?";
+  const productLink = document.createElement("a");
+  productLink.href = "depnora.html";
+  productLink.textContent = "View product & request demo ↗";
+  productQuick.append(productButton, productLink);
+  log.append(productQuick);
+  productButton.addEventListener("click", () => {
+    if (busy) return;
+    const question = "What is DEPNORA?";
+    const answer = "DEPNORA is CoreKnight's flagship enterprise management platform, designed to connect your people, payroll, attendance, branches, finances, inventory and business reporting. Visit the DEPNORA product page to explore its capabilities and request a demonstration.";
+    bubble("user", question);
+    bubble("assistant", answer);
+    history.push({role:"user", content:question}, {role:"assistant", content:answer});
+    chime();
+  });
+
   // Turnstile is loaded once by index.html.
   // Do not inject another Turnstile script here.
 
